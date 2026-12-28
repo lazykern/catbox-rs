@@ -8,9 +8,6 @@ See [FAQ][faq] for allowed filetypes and content.
 *Please consider supporting Catbox.moe by donating through [Ko-fi][kofi] or by purchasing items from the [merch store][store] (also supports direct donations) to help with the server costs.*
 
 - [Installation](#installation)
-  - [AUR](#aur)
-  - [Binaries](#binaries)
-  - [From Source (with cargo)](#from-source-with-cargo)
 - [Authentication](#authentication)
 - [Commands](#commands)
 - [Examples](#examples)
@@ -18,28 +15,12 @@ See [FAQ][faq] for allowed filetypes and content.
 
 ## Installation
 
-### AUR
-
-Arch users may install one of our [AUR packages](AUR.md).
-
-### Binaries
-
-Pre-built binaries for Windows and Linux are available for every [release][releases].
-
-### From Source (with cargo)
-
 ```fish
-# 1. build dependencies
-sudo apt-get install git rustup
+# latest release (via crates.io)
+cargo install catbox-rs
 
-# 2. Rust toolchain
-rustup default stable
-
-# 3a. latest release (via crates.io)
-cargo install catbox-ng
-
-# 3b. latest commit (via GitHub)
-cargo install --git=https://github.com/APT37/catbox
+# latest commit (via GitHub)
+cargo install --git=https://github.com/lazykern/catbox-rs
 ```
 
 ## Authentication
@@ -108,17 +89,23 @@ catbox litter --time 72h homework.zip
 
 ## Library
 
-You can compile and install the command line tool with Cargo:
-```
-cargo install catbox-ng
-```
+To use the library in your project, add it to your Cargo.toml:
 
-To use the library in your project, add the repo to your Cargo.toml:
-
-```
+```toml
 [dependencies]
-catbox-ng = "*"
+catbox = { package = "catbox-rs", version = "0.9.3" }
 ```
+
+### TLS
+
+The default feature is `rustls-tls`. To use the system TLS library:
+
+```toml
+[dependencies]
+catbox = { package = "catbox-rs", version = "0.9.3", default-features = false, features = ["native-tls"] }
+```
+
+With `default-features = false`, choose `rustls-tls` or `native-tls`, because without one HTTPS requests fail.
 
 <!-- link definitions -->
 
@@ -128,4 +115,3 @@ catbox-ng = "*"
 [store]: https://store.catbox.moe/
 [manage]: https://catbox.moe/user/manage.php
 
-[releases]: https://github.com/APT37/catbox/releases/latest

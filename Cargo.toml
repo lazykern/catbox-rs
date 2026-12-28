@@ -19,6 +19,11 @@ path = "src/lib/lib.rs"
 name = "catbox"
 path = "src/main.rs"
 
+[features]
+default = ["rustls-tls"]
+rustls-tls = ["reqwest/rustls-tls"]
+native-tls = ["reqwest/native-tls"]
+
 [dependencies]
 anyhow = "1.0.*"
 clap = { version = "4.6.*", features = ["cargo", "env", "derive", "std"] }
@@ -28,7 +33,6 @@ reqwest = { version = "0.12.*", default-features = false, features = [
     "charset",
     "http2",
     "multipart",
-    "rustls-tls",
     "stream",
     "system-proxy",
 ] }
