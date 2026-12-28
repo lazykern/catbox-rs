@@ -24,5 +24,7 @@ static UASTRING: &str = concat!(
     env!("CARGO_PKG_NAME"),
     "/",
     env!("CARGO_PKG_VERSION"),
-    " (CLI tool NOT endorsed on the tools page :3) ~ APT37"
+    " (",
+    env!("CARGO_PKG_REPOSITORY"),
+    ")"
 );

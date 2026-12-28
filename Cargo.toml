@@ -26,9 +26,9 @@ native-tls = ["reqwest/native-tls"]
 
 [dependencies]
 anyhow = "1.0.*"
-clap = { version = "4.6.*", features = ["cargo", "env", "derive", "std"] }
+clap = { version = "4.6", features = ["cargo", "env", "derive", "std"] }
 futures = "0.3.*"
-regex = "1.12.*"
+regex = "1.12"
 reqwest = { version = "0.12.*", default-features = false, features = [
     "charset",
     "http2",
