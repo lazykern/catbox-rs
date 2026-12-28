@@ -1,5 +1,5 @@
 > [!NOTE]
-> The code still works as of 14.05.2026, but I have no time to maintain this project.
+> A maintained fork of [catbox-ng](https://github.com/APT37/catbox) by APT37, which continued the original catbox crate by Savolae.
 
 <h2>CLI and library wrapper for the <a href="https://catbox.moe/tools.php">Catbox API</a></h2>
 
